@@ -19,27 +19,25 @@ This page describes the pipeline of Python scripts used to create the MuSIC map,
 
 [Additional resources](https://github.com/idekerlab/MuSIC/wiki/User-Manual#6-additional-resources)
 
+## Requirements
+- Anaconda
+
 ## Installation
-Download the [MuSIC GitHub package](https://github.com/idekerlab/MuSIC) in a specific directory. Switch to the directory and run:
-
-```
-pip install -r ./installation/requirements.txt
-```
-
-Although not required, it is highly recommended to first create a Conda environment which creates a separate directory and virtual environment (requires [Anaconda]()):
-
+First create a Conda virtual environment:
 ```
 conda create -n music python=3.6.2 anaconda
 source activate music
 ```
 
-To perform pan-resolution community detection as in MuSIC, **please install:**
+Next, download the [MuSIC GitHub package](https://github.com/idekerlab/MuSIC) in a specific directory. Switch to the directory and run:
+
+```
+pip install -r ./installation/requirements.txt
+```
+
+Then install:
 - [CliXO v1.0](https://github.com/fanzheng10/CliXO-1.0)
 - [DDOT](https://github.com/michaelkyu/ddot)
-	- **Note:** the dependencies are already satisfied, but users need to **follow instructions in section *Install the ddot Python package*** to complete installation. 
-- [alignOntology](https://github.com/mhk7/alignOntology)
-	- **Note:** DDOT has alignOntology in `/ddot/alignOntology` folder. If user has trouble installing  alignOntology from GitHub, user can use path to alignOntology in DDOT for the `--path_to_alignOntology` parameter in the community detection section.
-
 
 ## 2. Data embeddings
 In MuSIC v1 study, we demonstrated the MuSIC pipeline with embeddings from immunofluorescence images and protein physical association data. However, the application of MuSIC pipeline is not limited to only these two data modalities. The key is to describe each individual protein with respect to the specific measurement platform. Of note, we recommend embedding each protein in the same number of dimensions for different data types.
