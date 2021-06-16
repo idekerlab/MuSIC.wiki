@@ -1,5 +1,8 @@
-# Multi-Scale Integrated Cell (MuSIC) User Manual
-## Table of contents:
+# User Manual: Multi-Scale Integrated Cell (MuSIC) Pipeline
+
+This user manual describes the MuSIC pipeline, which creates a multi-scale map of cellular architecture by integration of different data modalities.   
+
+## Table of contents
 1. [Installation](https://github.com/idekerlab/MuSIC/wiki/User-Manual#1-installation)
 2. [Data embeddings](https://github.com/idekerlab/MuSIC/wiki/User-Manual#2-data-embeddings)
 3. [Calibrate protein-protein distance and proximity from Gene Ontology](https://github.com/idekerlab/MuSIC/wiki/User-Manual#3-calibrate-protein-protein-distance-and-proximity-from-gene-ontology)
