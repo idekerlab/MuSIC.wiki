@@ -19,14 +19,7 @@ This page describes the pipeline of Python scripts used to create the MuSIC map,
 
 [Additional resources](https://github.com/idekerlab/MuSIC/wiki/User-Manual#6-additional-resources)
 
-## 1. Installation
-Anaconda users please either install relevant packages with the following command lines
-```
-conda env create -f ./installation/environment.yml
-source activate music
-```
-or using requirements.txt if the yml file is not compatible with the user's platform.
-```
+## Installation
 conda create -n music python=3.6.2 anaconda
 source activate music
 pip install -r ./installation/requirements.txt
