@@ -7,7 +7,7 @@ This page describes a step-by-step guide to create the MuSIC map, including how 
 
 [Installation](https://github.com/idekerlab/MuSIC/wiki/User-Manual#1-installation)
 
-[Inputs](https://github.com/idekerlab/MuSIC/wiki/User-Manual#2-data-embeddings)
+[Input Data](https://github.com/idekerlab/MuSIC/wiki/User-Manual#2-data-embeddings)
 
 [Step 1: Embed each data type](https://github.com/idekerlab/MuSIC/wiki/User-Manual#3-calibrate-protein-protein-distance-and-proximity-from-gene-ontology)
 
