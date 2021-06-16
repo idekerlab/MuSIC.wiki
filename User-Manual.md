@@ -1,6 +1,6 @@
 # Multi-Scale Integrated Cell (MuSIC) User Manual
 
-## 1.1 Installation
+## 1. Installation
 Anaconda users please either install relevant packages with the following command lines
 ```
 conda env create -f ./installation/environment.yml
@@ -21,8 +21,7 @@ To perform pan-resolution community detection as in MuSIC, **please install:**
 	- **Note:** DDOT has alignOntology in `/ddot/alignOntology` folder. If user has trouble installing  alignOntology from GitHub, user can use path to alignOntology in DDOT for the `--path_to_alignOntology` parameter in the community detection section.
 
 
-
-## 2.1 Data embeddings
+## 2. Data embeddings
 In MuSIC v1 study, we demonstrated the MuSIC pipeline with embeddings from immunofluorescence images and protein physical association data. However, the application of MuSIC pipeline is not limited to only these two data modalities. The key is to describe each individual protein with respect to the specific measurement platform. Of note, we recommend embedding each protein in the same number of dimensions for different data types.
 
 #### HPA immunofluorescence image embedding
@@ -40,7 +39,7 @@ We here provide the 1024-dimension embeddings for the 661 proteins used in MuSIC
 	- Comma separate all columns
 
 
-## 2.2 Calibrate protein-protein distance and proximity from Gene Ontology
+## 3. Calibrate protein-protein distance and proximity from Gene Ontology
 <img src="https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_calibration.png" width="1000">
 
 As a means of calibrating distance in the embeddings to physical distance in cells, we sampled the literature to assemble a reference set of ten subcellular components with known physical sizes, from protein complexes of <20 nm to organelles >1 µm in diameter. The size of each of these ten components strongly correlated with its number of protein species documented in the Gene Ontology (GO), suggesting a general approximate conversion from the number of protein species to diameter, in nanometers, of a cellular component (**Calibration Function**).
@@ -70,7 +69,7 @@ This file stores the calibrated distance and proximity for every pair of input p
 
 
 
-## 2.3 Random forest prediction of protein distances
+## 4. Random forest prediction of protein distances
 ![Calibration](https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_RandomForest.png)
 Using the **Calibration Function**, we label every protein pair with a curated physical distance. With these curated distances as training labels, we will teach random forest regressors to predict the pairwise distance of any protein pair directly from its features embedded from different data modalities. Depending on number of features and samples, training a random forest regressor could take a long time and need a large amount of computational resource. For example, each random forest regressor in the original MuSIC study was trained with ~1M samples consisted of 2060 input features, requiring ~1 day and >100 Gb memory with 24 threads. 
 
@@ -140,7 +139,7 @@ This file stores the predicted protein-protein proximity for all pairs of the gi
 
 
 
-## 2.4 Pan-resolution community detection
+## 5. Pan-resolution community detection
 
 <img src="https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_CommunityDetection.png" width="1000">
 
@@ -214,5 +213,5 @@ This file stores the specific protein assignment for each identified system. Fir
 - **median_recal_nm:** median of predicted distance, in nm, among all pairs of proteins in the system
 - **Estimated_size_in_nm:** predicted size, in nm, of the system
 	
-## 3.1 Additional resources
+## 6. Additional resources
 MuSIC v1 was visualized and explored with Cytoscape (session file available [here](https://www.ndexbio.org/?#/network/7fc70ab6-9fb1-11ea-aaef-0ac135e8bacf?accesskey=68afa0480a4859906b5d221619ee95679da96059680557f65c3dd9f1842e4930)). Ideker lab has also developed a hierarchical visualization webapp, [HiView](http://hiview.ucsd.edu/), for visualizing hierarchical models and the underlying interaction data that support them.
