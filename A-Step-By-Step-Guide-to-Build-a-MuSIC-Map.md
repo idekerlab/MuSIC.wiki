@@ -17,7 +17,7 @@ This page describes the pipeline of Python scripts used to create the MuSIC map,
 
 [Script 5: community_detection.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#5-pan-resolution-community-detection)
 
-[Additional resources](https://github.com/idekerlab/MuSIC/wiki/User-Manual#6-additional-resources).
+[Additional resources](https://github.com/idekerlab/MuSIC/wiki/User-Manual#6-additional-resources)
 
 ## 1. Installation
 Anaconda users please either install relevant packages with the following command lines
