@@ -4,12 +4,20 @@ This page describes the pipeline of Python scripts used to create the MuSIC map,
 
 ## Table of contents
 [Installation](https://github.com/idekerlab/MuSIC/wiki/User-Manual#1-installation)
+
 [Pipeline inputs](https://github.com/idekerlab/MuSIC/wiki/User-Manual#2-data-embeddings)
+
 [Script 1: calibrate_pairwise_distance.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#3-calibrate-protein-protein-distance-and-proximity-from-gene-ontology)
+
 [Script 2: random_forest_samples.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
+
 [Script 3: run_random_forest.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
-[Script 4: random_forest_output.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)[Script 5: community_detection.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#5-pan-resolution-community-detection)
-[Additional resources](https://github.com/idekerlab/MuSIC/wiki/User-Manual#6-additional-resources)
+
+[Script 4: random_forest_output.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
+
+[Script 5: community_detection.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#5-pan-resolution-community-detection)
+
+[Additional resources](https://github.com/idekerlab/MuSIC/wiki/User-Manual#6-additional-resources).
 
 ## 1. Installation
 Anaconda users please either install relevant packages with the following command lines
