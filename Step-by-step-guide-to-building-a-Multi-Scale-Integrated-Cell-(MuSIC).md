@@ -1,14 +1,15 @@
-# User Manual: Multi-Scale Integrated Cell (MuSIC) Pipeline
-
-This user manual describes the MuSIC pipeline, which creates a multi-scale map of cellular architecture by integration of different data modalities.   
+MuSIC is a multi-scale map of cellular architecture constructed through integration of multiple data types. MuSIC v1 is described in the following publication:
+**[Qin et al., “Mapping cell structure across scales by fusing protein images and interactions”](https://www.biorxiv.org/cgi/content/short/2020.06.21.163709v1)**. 
+This page describes the pipeline of Python scripts used to create MuSIC v1, including how to install this pipeline, the specification of its inputs and output, and detailed documentation for each script and its parameters. An [accompanying Jupyter notebook](https://github.com/idekerlab/MuSIC/blob/master/Step-by-step%20guide%20to%20build%20MuSIC%20v1.ipynb) provides the exact series of code executions that were used to generate MuSIC v1 as presented in the paper. Notably, this pipeline can be used with other inputs and parameter settings to build other multi-scale cell models.  
 
 ## Table of contents
-1. [Installation](https://github.com/idekerlab/MuSIC/wiki/User-Manual#1-installation)
-2. [Data embeddings](https://github.com/idekerlab/MuSIC/wiki/User-Manual#2-data-embeddings)
-3. [Calibrate protein-protein distance and proximity from Gene Ontology](https://github.com/idekerlab/MuSIC/wiki/User-Manual#3-calibrate-protein-protein-distance-and-proximity-from-gene-ontology)
-4. [Random forest prediction of protein distances](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
-5. [Pan-resolution community detection](https://github.com/idekerlab/MuSIC/wiki/User-Manual#5-pan-resolution-community-detection)
-6. [Additional resources](https://github.com/idekerlab/MuSIC/wiki/User-Manual#6-additional-resources)
+[Installation](https://github.com/idekerlab/MuSIC/wiki/User-Manual#1-installation)
+[Pipeline inputs](https://github.com/idekerlab/MuSIC/wiki/User-Manual#2-data-embeddings)
+[Script 1: calibrate_pairwise_distance.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#3-calibrate-protein-protein-distance-and-proximity-from-gene-ontology)
+[Script 2: random_forest_samples.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
+[Script 3: run_random_forest.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
+[Script 4: random_forest_output.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)[Script 5: community_detection.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#5-pan-resolution-community-detection)
+[Additional resources](https://github.com/idekerlab/MuSIC/wiki/User-Manual#6-additional-resources)
 
 ## 1. Installation
 Anaconda users please either install relevant packages with the following command lines
