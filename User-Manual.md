@@ -1,4 +1,11 @@
 # Multi-Scale Integrated Cell (MuSIC) User Manual
+## Table of contents:
+1. [Installation](https://github.com/idekerlab/MuSIC/wiki/User-Manual#1-installation)
+2. [Data embeddings](https://github.com/idekerlab/MuSIC/wiki/User-Manual#2-data-embeddings)
+3. [Calibrate protein-protein distance and proximity from Gene Ontology](https://github.com/idekerlab/MuSIC/wiki/User-Manual#3-calibrate-protein-protein-distance-and-proximity-from-gene-ontology)
+4. [Random forest prediction of protein distances](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
+5. [Pan-resolution community detection](https://github.com/idekerlab/MuSIC/wiki/User-Manual#5-pan-resolution-community-detection)
+6. [Additional resources](https://github.com/idekerlab/MuSIC/wiki/User-Manual#6-additional-resources)
 
 ## 1. Installation
 Anaconda users please either install relevant packages with the following command lines
