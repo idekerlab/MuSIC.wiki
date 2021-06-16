@@ -3,19 +3,19 @@ MuSIC is a multi-scale map of cellular architecture constructed through integrat
 This page describes the pipeline of Python scripts used to create the MuSIC map, including how to install this pipeline, the specification of its inputs and output, and detailed documentation for each script and its parameters. An [accompanying Jupyter notebook](https://github.com/idekerlab/MuSIC/blob/master/Step-by-step%20guide%20to%20build%20MuSIC%20v1.ipynb) provides the exact series of code executions that were used to generate MuSIC v1 as presented in the paper. Notably, this pipeline can be used with other inputs and parameter settings to build other multi-scale cell models.  
 
 ## Table of contents
+[Requirements]
+
 [Installation](https://github.com/idekerlab/MuSIC/wiki/User-Manual#1-installation)
 
-[Pipeline inputs](https://github.com/idekerlab/MuSIC/wiki/User-Manual#2-data-embeddings)
+[Inputs](https://github.com/idekerlab/MuSIC/wiki/User-Manual#2-data-embeddings)
 
-[Script 1: calibrate_pairwise_distance.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#3-calibrate-protein-protein-distance-and-proximity-from-gene-ontology)
+[Step 1: Embed each data type](https://github.com/idekerlab/MuSIC/wiki/User-Manual#3-calibrate-protein-protein-distance-and-proximity-from-gene-ontology)
 
-[Script 2: random_forest_samples.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
+[Step 2: Generate gold-standard protein-protein proximity values](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
 
-[Script 3: run_random_forest.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
+[Step 3: Build random forest to predict protein-protein proximity from data embeddings](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
 
-[Script 4: random_forest_output.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
-
-[Script 5: community_detection.py](https://github.com/idekerlab/MuSIC/wiki/User-Manual#5-pan-resolution-community-detection)
+[Step 4: Analyze proximity data to identify protein communities at progressive resolutions](https://github.com/idekerlab/MuSIC/wiki/User-Manual#5-pan-resolution-community-detection)
 
 [Additional resources](https://github.com/idekerlab/MuSIC/wiki/User-Manual#6-additional-resources)
 
