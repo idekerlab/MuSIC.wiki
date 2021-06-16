@@ -20,10 +20,17 @@ This page describes the pipeline of Python scripts used to create the MuSIC map,
 [Additional resources](https://github.com/idekerlab/MuSIC/wiki/User-Manual#6-additional-resources)
 
 ## Installation
+Download the [MuSIC GitHub package](https://github.com/idekerlab/MuSIC) in a specific directory. Switch to the directory and run:
+
+```
+pip install -r ./installation/requirements.txt
+```
+
+Although not required, it is highly recommended to first create a Conda environment which creates a separate directory and virtual environment (requires [Anaconda]()):
+
 ```
 conda create -n music python=3.6.2 anaconda
 source activate music
-pip install -r ./installation/requirements.txt
 ```
 
 To perform pan-resolution community detection as in MuSIC, **please install:**
