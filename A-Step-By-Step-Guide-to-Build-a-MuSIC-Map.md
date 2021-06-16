@@ -20,6 +20,7 @@ This page describes the pipeline of Python scripts used to create the MuSIC map,
 [Additional resources](https://github.com/idekerlab/MuSIC/wiki/User-Manual#6-additional-resources)
 
 ## Installation
+```
 conda create -n music python=3.6.2 anaconda
 source activate music
 pip install -r ./installation/requirements.txt
