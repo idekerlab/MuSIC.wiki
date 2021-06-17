@@ -3,19 +3,17 @@ MuSIC is a multi-scale map of human cell architecture constructed through integr
 This page describes a step-by-step guide to create the MuSIC map, including how to install the necessary packages and other dependencies; the specification of input data; and detailed documentation for each step and its parameters. An [accompanying Jupyter notebook](https://github.com/idekerlab/MuSIC/blob/master/Step-by-step%20guide%20to%20build%20MuSIC%20v1.ipynb) instantiates these steps with the exact series of code executions that were used to generate MuSIC v1 presented in the paper. Notably, these steps can be used with other inputs and parameter settings to build other multi-scale cell models.  
 
 ## Table of contents
-[Requirements]()
+[Requirements](https://github.com/idekerlab/MuSIC/wiki/A-Step-By-Step-Guide-to-Building-a-MuSIC-Map#requirements)
 
 [Installation](https://github.com/idekerlab/MuSIC/wiki/User-Manual#1-installation)
 
 [Input Data](https://github.com/idekerlab/MuSIC/wiki/User-Manual#2-data-embeddings)
 
-[Step 1: Embed each data type](https://github.com/idekerlab/MuSIC/wiki/User-Manual#3-calibrate-protein-protein-distance-and-proximity-from-gene-ontology)
+[Step 1: Generate gold-standard protein-protein proximity values](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
 
-[Step 2: Generate gold-standard protein-protein proximity values](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
+[Step 2: Build random forest to predict protein-protein proximity from data embeddings](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
 
-[Step 3: Build random forest to predict protein-protein proximity from data embeddings](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
-
-[Step 4: Analyze proximity data to identify protein communities at progressive resolutions](https://github.com/idekerlab/MuSIC/wiki/User-Manual#5-pan-resolution-community-detection)
+[Step 3: Analyze proximity data to identify protein communities at progressive resolutions](https://github.com/idekerlab/MuSIC/wiki/User-Manual#5-pan-resolution-community-detection)
 
 [Additional resources](https://github.com/idekerlab/MuSIC/wiki/User-Manual#6-additional-resources)
 
