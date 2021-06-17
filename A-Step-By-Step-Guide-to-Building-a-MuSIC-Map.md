@@ -36,7 +36,7 @@ pip install -r ./installation/requirements.txt
 
 Then install:
 - [DDOT](https://github.com/michaelkyu/ddot)
-    - Follow instructions in [Install the ddot Python package](https://github.com/michaelkyu/ddot#install-the-ddot-python-package) section.
+    - Download the DDOT GitHub package and then follow instructions in [Install the ddot Python package](https://github.com/michaelkyu/ddot#install-the-ddot-python-package) section.
 
 
 ## Input Data
