@@ -48,7 +48,7 @@ We here provide the 1024-dimension embeddings for the 1,451 images used in MuSIC
 #### BioPlex protein embedding
 We here provide the 1024-dimension embeddings for the 661 proteins used in MuSIC v1 (`/Examples/APMS_embedding.MuSIC.csv`), as well as embeddings for all 10,961 BioPlex v2 proteins generated in MuSIC v1 study (https://www.dropbox.com/s/zb1i0vzcsntlcp3/APMS_embedding.BioPlex_v2.csv?dl=0).
 
-#### Customized embedding file
+#### Customized embedding file format
 For customized embedding files, please format file to match the style in the example embedding files:
 - First column: unique ID for each embedding
 - Second column: gene name
@@ -57,11 +57,6 @@ For customized embedding files, please format file to match the style in the exa
 
 #### Note:
 - The MuSIC pipeline can handle any number of data types (e.g. IF, APMS, etc.) and any dimension of protein embeddings (i.e. length of feature vector), but all proteins need to have same number of dimension within each individual data type, and we recommend keeping consistent number of dimensions among different types of data. 
-- For customized embedding files, please format file to match the style in the example embedding files:
-	- First column: unique ID for each embedding
-	- Second column: gene name
-	- Following columns: each column is one entry in the embedding vector
-	- Comma separate all columns
 
 
 ## Step 1: Generate gold-standard protein-protein proximity values
