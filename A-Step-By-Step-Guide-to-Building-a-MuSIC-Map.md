@@ -9,7 +9,7 @@ This page describes a step-by-step guide to create the MuSIC map, including how 
 
 [Input Data](https://github.com/idekerlab/MuSIC/wiki/A-Step-By-Step-Guide-to-Building-a-MuSIC-Map#input-data)
 
-[Step 1: Generate gold-standard protein-protein proximity values]https://github.com/idekerlab/MuSIC/wiki/A-Step-By-Step-Guide-to-Building-a-MuSIC-Map#step-1-generate-gold-standard-protein-protein-proximity-values)
+[Step 1: Generate gold-standard protein-protein proximity values](https://github.com/idekerlab/MuSIC/wiki/A-Step-By-Step-Guide-to-Building-a-MuSIC-Map#step-1-generate-gold-standard-protein-protein-proximity-values)
 
 [Step 2: Build random forest to predict protein-protein proximity from data embeddings](https://github.com/idekerlab/MuSIC/wiki/A-Step-By-Step-Guide-to-Building-a-MuSIC-Map#step-2-build-random-forest-to-predict-protein-protein-proximity-from-data-embeddings)
 
