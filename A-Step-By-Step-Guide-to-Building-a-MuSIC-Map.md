@@ -7,21 +7,22 @@ This page describes a step-by-step guide to create the MuSIC map, including how 
 
 [Installation](https://github.com/idekerlab/MuSIC/wiki/A-Step-By-Step-Guide-to-Building-a-MuSIC-Map#installation)
 
-[Input Data](https://github.com/idekerlab/MuSIC/wiki/User-Manual#2-data-embeddings)
+[Input Data](https://github.com/idekerlab/MuSIC/wiki/A-Step-By-Step-Guide-to-Building-a-MuSIC-Map#input-data)
 
-[Step 1: Generate gold-standard protein-protein proximity values](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
+[Step 1: Generate gold-standard protein-protein proximity values]https://github.com/idekerlab/MuSIC/wiki/A-Step-By-Step-Guide-to-Building-a-MuSIC-Map#step-1-generate-gold-standard-protein-protein-proximity-values)
 
-[Step 2: Build random forest to predict protein-protein proximity from data embeddings](https://github.com/idekerlab/MuSIC/wiki/User-Manual#4-random-forest-prediction-of-protein-distances)
+[Step 2: Build random forest to predict protein-protein proximity from data embeddings](https://github.com/idekerlab/MuSIC/wiki/A-Step-By-Step-Guide-to-Building-a-MuSIC-Map#step-2-build-random-forest-to-predict-protein-protein-proximity-from-data-embeddings)
 
-[Step 3: Analyze proximity data to identify protein communities at progressive resolutions](https://github.com/idekerlab/MuSIC/wiki/User-Manual#5-pan-resolution-community-detection)
+[Step 3: Analyze proximity data to identify protein communities at progressive resolutions](https://github.com/idekerlab/MuSIC/wiki/A-Step-By-Step-Guide-to-Building-a-MuSIC-Map#step-3-analyze-proximity-data-to-identify-protein-communities-at-progressive-resolutions)
 
-[Additional resources](https://github.com/idekerlab/MuSIC/wiki/User-Manual#6-additional-resources)
+[Additional Resources](https://github.com/idekerlab/MuSIC/wiki/A-Step-By-Step-Guide-to-Building-a-MuSIC-Map#additional-resources)
 
 ## Requirements
-- Anaconda
+- [Anaconda](https://www.anaconda.com/products/individual#Downloads)
+- [CliXO v1.0](https://github.com/fanzheng10/CliXO-1.0)
 
 ## Installation
-First create a Conda virtual environment:
+First create a conda virtual environment:
 ```
 conda create -n music python=3.6.2 anaconda
 source activate music
@@ -34,8 +35,9 @@ pip install -r ./installation/requirements.txt
 ```
 
 Then install:
-- [CliXO v1.0](https://github.com/fanzheng10/CliXO-1.0)
 - [DDOT](https://github.com/michaelkyu/ddot)
+    - Follow instructions in [Install the ddot Python package](https://github.com/michaelkyu/ddot#install-the-ddot-python-package) section.
+
 
 ## Input Data
 In MuSIC v1 study, we demonstrated the MuSIC pipeline with embeddings from immunofluorescence images and protein physical association data. However, the application of MuSIC pipeline is not limited to only these two data modalities. The key is to describe each individual protein with respect to the specific measurement platform. Of note, we recommend embedding each protein in the same number of dimensions for different data types.
