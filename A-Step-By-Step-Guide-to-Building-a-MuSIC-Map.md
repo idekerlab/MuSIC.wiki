@@ -53,16 +53,16 @@ The MuSIC pipeline begins with a collection of input files. Each file specifies 
 #### Embedding file format
 - Column 1: Unique ID for each row
 - Column 2: Protein name
-- Columns 3 to k: The embedding vector of that protein (of length k-2) 
+- Columns 3 to k: The embedding vector of that protein (of dimension k-2) 
 - All columns comma delimited
 
-For MuSIC v1, we demonstrated the MuSIC approach with embeddings from immunofluorescence images in the Human Protein Altas (HPA) and protein-protein interaction data in the BioPlex resource. These files are provided here as examples:
+For MuSIC v1, we demonstrated the MuSIC approach with embeddings from immunofluorescence (IF) images in the Human Protein Altas (HPA) and affinity purification mass spectrometry (AP-MS) protein-protein interaction data in the BioPlex resource. These files are provided here as examples:
 
 #### HPA immunofluorescence image embedding
-The GitHub repository provides the 1024-dimension embeddings for the 1,451 images used in MuSIC v1 ([/Examples/IF_image_embedding.csv](https://github.com/idekerlab/MuSIC/blob/master/Examples/IF_image_embedding.csv)). Please refer to https://github.com/CellProfiling/densenet for image embedding code.
+The GitHub repository provides the 1024-dimension IF embeddings for the 661 proteins used in MuSIC v1 ([/Examples/IF_image_embedding.csv](https://github.com/idekerlab/MuSIC/blob/master/Examples/IF_image_embedding.csv)). Many proteins have multiple images, leading to a total of 1,451 images for this dataset. All images are available on the HPA portal (WEBSITE). Images were embedded using DenseNet, with code available here: https://github.com/CellProfiling/densenet.
 
 #### BioPlex protein embedding
-We here provide the 1024-dimension embeddings for the 661 proteins used in MuSIC v1 ([/Examples/APMS_embedding.MuSIC.csv](https://github.com/idekerlab/MuSIC/blob/master/Examples/APMS_embedding.MuSIC.csv)), as well as embeddings for all 10,961 BioPlex v2 proteins generated in MuSIC v1 study (https://www.dropbox.com/s/zb1i0vzcsntlcp3/APMS_embedding.BioPlex_v2.csv?dl=0).
+The GitHub repository provides the 1024-dimension AP-MS embeddings for the 661 proteins used in MuSIC v1 ([/Examples/APMS_embedding.MuSIC.csv](https://github.com/idekerlab/MuSIC/blob/master/Examples/APMS_embedding.MuSIC.csv)). The BioPlex 2.0 network used for this embedding is available at the BioPlex portal (WEBSITE). This network was embedded using Node2Vec, with code available here: https://xxxx.
 
 #### Notes
 - The MuSIC pipeline can handle any number of data types (e.g. IF, APMS, etc.) and any dimension of protein embeddings (i.e. length of feature vector), but all proteins need to have same number of dimension within each individual data type. 
