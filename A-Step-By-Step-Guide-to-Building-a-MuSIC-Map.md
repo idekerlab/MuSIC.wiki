@@ -70,8 +70,7 @@ The GitHub repository provides the 1024-dimension AP-MS embeddings for the 661 p
 
 ## Step 1: Generate gold-standard protein-protein proximity values
 <img src="https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_calibration.png" width="1000">
-
-As a means of calibrating distance in the embeddings to physical distance in cells, we sampled the literature to assemble a reference set of ten subcellular components with known physical sizes, from protein complexes of <20 nm to organelles >1 µm in diameter. The size of each of these ten components strongly correlated with its number of protein species documented in the Gene Ontology (GO), suggesting a general approximate conversion from the number of protein species to diameter, in nanometers, of a cellular component (**Calibration Function**).
+This step 1 calculates the gold-standard protein-protein proximity used for random forest training in step 2.  
 
 ### Usage
 ```
