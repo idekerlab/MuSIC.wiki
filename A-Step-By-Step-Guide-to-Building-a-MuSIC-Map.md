@@ -48,21 +48,23 @@ As a final installation step, you need to install DDOT:
     - Download the DDOT GitHub package and then follow instructions in [Install the ddot Python package](https://github.com/michaelkyu/ddot#install-the-ddot-python-package) section.
 
 ## Input Data
+The MuSIC pipeline begins with a collection of input files. Each file specifies the embedding of proteins using a different data type. For each data type, provide an embedding file in the following format, one protein per row:  
 
-For MuSIC v1, we demonstrated the MuSIC approach with embeddings from immunofluorescence images and protein physical association data. However, the application of MuSIC pipeline is not limited to only these two data modalities. The key is to place each protein into an embedding with respect to each of the specific data types. Of note, we recommend embedding proteins in the same number of dimensions for different data types.
+#### Embedding file format
+- Column 1: Unique ID for each row
+- Column 2: Protein name
+- Columns 3 to k: The embedding vector of that protein (of length k-2) 
+- All columns comma delimited
+
+For MuSIC v1, we demonstrated the MuSIC approach with embeddings from immunofluorescence images in the Human Protein Altas (HPA) and protein-protein interaction data in the BioPlex resource. These files are provided here as examples:
 
 #### HPA immunofluorescence image embedding
-We here provide the 1024-dimension embeddings for the 1,451 images used in MuSIC v1 (`/Examples/IF_image_embedding.csv`). Please refer to https://github.com/CellProfiling/densenet for image embedding code and contact [Casper Winsnes](mailto:casper.winsnes@scilifelab.se?subject=[MuSIC%20GitHub]%20Image%20embeddings) for related questions.
+We here provide the 1024-dimension embeddings for the 1,451 images used in MuSIC v1 (`/Examples/IF_image_embedding.csv`). Please refer to https://github.com/CellProfiling/densenet for image embedding code.
 
 #### BioPlex protein embedding
 We here provide the 1024-dimension embeddings for the 661 proteins used in MuSIC v1 (`/Examples/APMS_embedding.MuSIC.csv`), as well as embeddings for all 10,961 BioPlex v2 proteins generated in MuSIC v1 study (https://www.dropbox.com/s/zb1i0vzcsntlcp3/APMS_embedding.BioPlex_v2.csv?dl=0).
 
-#### Customized embedding file format
-For customized embedding files, please format file to match the style in the example embedding files:
-- First column: unique ID for each embedding
-- Second column: gene name
-- Following columns: each column is one entry in the embedding vector
-- Comma separate all columns
+However, the application of MuSIC pipeline is not limited to only these two data modalities. The key is to place each protein into an embedding with respect to each of the specific data types. For balanced learning, we recommend embedding proteins in the same number of dimensions for each of the different data types. 
 
 #### Note:
 - The MuSIC pipeline can handle any number of data types (e.g. IF, APMS, etc.) and any dimension of protein embeddings (i.e. length of feature vector), but all proteins need to have same number of dimension within each individual data type, and we recommend keeping consistent number of dimensions among different types of data. 
