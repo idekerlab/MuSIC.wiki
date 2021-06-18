@@ -64,7 +64,7 @@ We here provide the 1024-dimension embeddings for the 1,451 images used in MuSIC
 #### BioPlex protein embedding
 We here provide the 1024-dimension embeddings for the 661 proteins used in MuSIC v1 (`/Examples/APMS_embedding.MuSIC.csv`), as well as embeddings for all 10,961 BioPlex v2 proteins generated in MuSIC v1 study (https://www.dropbox.com/s/zb1i0vzcsntlcp3/APMS_embedding.BioPlex_v2.csv?dl=0).
 
-#### Notes:
+#### Notes
 - The MuSIC pipeline can handle any number of data types (e.g. IF, APMS, etc.) and any dimension of protein embeddings (i.e. length of feature vector), but all proteins need to have same number of dimension within each individual data type. 
 - For balanced learning, we recommend embedding proteins in the same number of dimensions for each of the different data types. 
 
