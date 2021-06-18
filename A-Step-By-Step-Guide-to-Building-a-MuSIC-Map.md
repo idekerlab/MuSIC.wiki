@@ -102,9 +102,9 @@ This file stores the calibrated distance and proximity for every pair of input p
 Using the **Calibration Function**, we label every protein pair with a curated physical distance. With these curated distances as training labels, we will teach random forest regressors to predict the pairwise distance of any protein pair directly from its features embedded from different data modalities. Depending on number of features and samples, training a random forest regressor could take a long time and need a large amount of computational resource. For example, each random forest regressor in the original MuSIC study was trained with ~1M samples consisted of 2060 input features, requiring ~1 day and >100 Gb memory with 24 threads. 
 
 #### Note
-1) Original MuSIC study used only immunofluorescence images and protein physical association data. However, the MuSIC pipeline design is generalizable to any number of data modalities and here we allow user input any number of data modalities to integrate.
-2) We recommend keeping number of input features to random forest model the same for each data modality.
-3) The amount of training time and computational resource can be decreased by using less number of samples and embedding data modalities into smaller number of dimensions.
+1) The original MuSIC study used only immunofluorescence images and protein physical association data. However, the MuSIC pipeline design is generalizable to any number of data modalities and here we allow user input any number of data modalities to integrate.
+2) We recommend keeping the number of input features to the random forest model the same for each data modality.
+3) The amount of training time and computational resource can be decreased by using a smaller number of samples and embedding data modalities into smaller number of dimensions.
 
 ### Usage
 ```
@@ -120,7 +120,7 @@ python run_random_forest.py --outprefix /path/to/output/folder/filePrefix
 			    --fold 1
 			    --emd_label emd1 emd2 ...
 ```
-After all random forest models finished training, the final protein-protein proximity is determined by the average of all availabel predictions.
+After all random forest models finished training, the final protein-protein proximity is determined by the average of all available predictions.
 ```
 python random_forest_output.py --outprefix /path/to/output/folder/filePrefix
 ```
@@ -158,7 +158,7 @@ The <outprefix>_predicted_proximity.txt file is used as input for the pan-resolu
 
 `--n_jobs` The number of jobs to run in parallel for training random forest regressor (default: 8).
 
-### Output file: $outprefix_predicted_proximity.txt
+### Output file: <outprefix>_predicted_proximity.txt
 
 This file stores the predicted protein-protein proximity for all pairs of the given protein.
 - First column: name of gene A
