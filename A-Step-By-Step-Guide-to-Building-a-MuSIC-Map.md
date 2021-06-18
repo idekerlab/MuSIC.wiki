@@ -165,11 +165,9 @@ The training time and memory footprint depends on the number of training samples
 
 ## Step 3: Analyze proximity data to identify protein communities at progressive resolutions
 
+The final step of the pipeline analyzes the pairwise protein proximities, predicted in Step 2, to detect communities of proximal proteins. Protein communities are identified at multiple resolutions, starting with those that form at the smallest protein-protein distances then progressively relaxing the distance threshold (multi-scale community detection). Communities at smaller distances were contained, in full or in part, inside larger communities as the threshold was relaxed, yielding a structural hierarchy.
+
 <img src="https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_CommunityDetection.png" width="1000">
-
-Protein communities were identified at multiple resolutions, starting with those that form at the smallest protein-protein distances then progressively relaxing the distance threshold (multi-scale community detection). Communities at smaller distances were contained, in full or in part, inside larger communities as the threshold was relaxed, yielding a structural hierarchy.
-
-Here, we require an approach to network community detection that has two key properties. First is the ability to identify protein communities that form at multiple stringencies of analysis, resulting in a spectrum of community sizes (multi-scale). Second is the ability to identify communities overlapping at multiple extents (i.e., which share common members), including communities that nest partially or wholly within multiple others (pleiotropy and multi-localization). These properties reflect the biological reality that cells are multi-scale structures with many subcomponents, each of which may be involved in multiple higher-order or pleiotropic processes. Note that maximum clique finding is NP-hard. Although utilizing a heuristic approach, CliXO can still take a long time to finish. For MuSIC, pan-resolution community detecion took around 7 hours.
 
 ### Usage
 ```
@@ -237,5 +235,8 @@ This file stores the specific protein assignment for each identified system. Fir
 - **median_recal_nm:** median of predicted distance, in nm, among all pairs of proteins in the system
 - **Estimated_size_in_nm:** predicted size, in nm, of the system
 	
+### Notes
+The community detection procedure is based primarily on the CliXO method (Clique Extracted Ontologies) [cite GitHub]. CliXO uses maximum clique finding which is NP-hard. Although CliXO uses heuristics to streamline this complexity, it can still take a long time to finish. For MuSIC v1, pan-resolution community detection took around 7 hours on a modern single processor laptop computer.
+
 ## Additional Resources
 MuSIC v1 was visualized and explored with Cytoscape (session file available [here](https://www.ndexbio.org/?#/network/7fc70ab6-9fb1-11ea-aaef-0ac135e8bacf?accesskey=68afa0480a4859906b5d221619ee95679da96059680557f65c3dd9f1842e4930)). Ideker lab has also developed a hierarchical visualization webapp, [HiView](http://hiview.ucsd.edu/), for visualizing hierarchical models and the underlying interaction data that support them.
