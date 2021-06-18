@@ -48,7 +48,8 @@ As a final installation step, you need to install DDOT:
     - Download the DDOT GitHub package and then follow instructions in [Install the ddot Python package](https://github.com/michaelkyu/ddot#install-the-ddot-python-package) section.
 
 ## Input Data
-In MuSIC v1 study, we demonstrated the MuSIC pipeline with embeddings from immunofluorescence images and protein physical association data. However, the application of MuSIC pipeline is not limited to only these two data modalities. The key is to describe each individual protein with respect to the specific measurement platform. Of note, we recommend embedding each protein in the same number of dimensions for different data types.
+
+For MuSIC v1, we demonstrated the MuSIC approach with embeddings from immunofluorescence images and protein physical association data. However, the application of MuSIC pipeline is not limited to only these two data modalities. The key is to place each protein into an embedding with respect to each of the specific data types. Of note, we recommend embedding proteins in the same number of dimensions for different data types.
 
 #### HPA immunofluorescence image embedding
 We here provide the 1024-dimension embeddings for the 1,451 images used in MuSIC v1 (`/Examples/IF_image_embedding.csv`). Please refer to https://github.com/CellProfiling/densenet for image embedding code and contact [Casper Winsnes](mailto:casper.winsnes@scilifelab.se?subject=[MuSIC%20GitHub]%20Image%20embeddings) for related questions.
