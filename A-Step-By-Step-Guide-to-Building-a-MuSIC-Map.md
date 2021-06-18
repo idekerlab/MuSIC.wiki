@@ -69,8 +69,8 @@ The GitHub repository provides the 1024-dimension AP-MS embeddings for the 661 p
 - For balanced learning, we recommend embedding proteins in the same number of dimensions for each of the different data types. 
 
 ## Step 1: Generate gold-standard protein-protein proximity values
+This step 1 calculates the gold-standard protein-protein proximity used for random forest training in step 2. For an input list of proteins, all pairs of proteins are analyzed to identify the smallest known subcellular component containing each pair (uses the Cellular Component branch of the Gene Ontology). The physical diameter of this component is computed using the calibration function below, fit in the Qin et al paper.
 <img src="https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_calibration.png" width="1000">
-This step 1 calculates the gold-standard protein-protein proximity used for random forest training in step 2.  
 
 ### Usage
 ```
