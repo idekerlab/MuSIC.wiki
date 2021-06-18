@@ -18,26 +18,34 @@ This page describes a step-by-step guide to create the MuSIC map, including how 
 [Additional Resources](https://github.com/idekerlab/MuSIC/wiki/A-Step-By-Step-Guide-to-Building-a-MuSIC-Map#additional-resources)
 
 ## Requirements
-- [Anaconda](https://www.anaconda.com/products/individual#Downloads)
+- A virtual environment manager such as [Anaconda](https://www.anaconda.com/products/individual#Downloads)
+
 - [CliXO v1.0](https://github.com/fanzheng10/CliXO-1.0)
 
 ## Installation
-First create a conda virtual environment:
+First create a virtual environment.
+In Anaconda this would be done with:
 ```
-conda create -n music python=3.6.2 anaconda
+conda create -n music python=3.6.2
 source activate music
 ```
 
+### Notes for Linux users
+If you are running this on Ubuntu (or similar Linux environments) you might need to install some packages separately before running the next steps.
+
+`sudo apt install build-essential python-dev libxml2 libxml2-dev zlib1g-dev libigraph0-dev libmpc-dev`
+
+### Installing MuSIC
 Next, download the [MuSIC GitHub package](https://github.com/idekerlab/MuSIC) in a specific directory. Switch to the directory and run:
 
 ```
 pip install -r ./installation/requirements.txt
 ```
 
-Then install:
+### DDOT
+As a final installation step, you need to install DDOT:  
 - [DDOT](https://github.com/michaelkyu/ddot)
     - Download the DDOT GitHub package and then follow instructions in [Install the ddot Python package](https://github.com/michaelkyu/ddot#install-the-ddot-python-package) section.
-
 
 ## Input Data
 In MuSIC v1 study, we demonstrated the MuSIC pipeline with embeddings from immunofluorescence images and protein physical association data. However, the application of MuSIC pipeline is not limited to only these two data modalities. The key is to describe each individual protein with respect to the specific measurement platform. Of note, we recommend embedding each protein in the same number of dimensions for different data types.
