@@ -96,8 +96,8 @@ This file stores the calibrated distance and proximity for every pair of input p
 - **P:** protein-protein proximity, -log10(D)
 
 ## Step 2: Build random forest to predict protein-protein proximity from data embeddings
-![Calibration](https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_RandomForest.png)
 Using the curated protein-protein proximities as training labels (Step 1), this Step 2 constructs random forest regressors to predict the pairwise distance of any protein pair directly from its data embeddings (see Input data).
+![Calibration](https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_RandomForest.png)
 
 ### Usage
 This script creates the input and output files used to train the random forests:
