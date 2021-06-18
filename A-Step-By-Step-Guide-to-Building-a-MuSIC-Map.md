@@ -101,12 +101,14 @@ Using the curated protein-protein proximities as training labels (Step 1), this 
 
 ### Usage
 ```
+#This script creates the input and output files used to train the random forests
 python random_forest_samples.py --outprefix /path/to/output/folder/filePrefix
 			        --protein_file /path/to/file/contain/proteins/to/analyze
 			        --emd_files /path/to/embedding/file1 /path/to/embedding/file2 ...
 			        --emd_label emd1 emd2 ...			    
 ```
-To facilitate concurrent training of multiple random forest regressors with high performance computing, we here provide stand alone script for training and predicting random forest model.
+
+To facilitate concurrent training of multiple random forest regressors with high performance computing, we here provide a stand-alone script for training and predicting random forest models.
 
 ```
 python run_random_forest.py --outprefix /path/to/output/folder/filePrefix
@@ -153,12 +155,12 @@ The <outprefix>_predicted_proximity.txt file is used as input for the pan-resolu
 
 ### Output file: <outprefix>_predicted_proximity.txt
 
-This file stores the predicted protein-protein proximity for all pairs of the given protein.
+This file stores the predicted protein-protein proximity for all pairs of proteins provided by the user.
 - First column: name of gene A
 - Second column: name of gene B
 - Third column: predicted proximity between gene A and gene B
 
-#### Note
+### Note
 The training time and memory footprint depends on the number of training samples and the dimensionality of the embeddings. For example, training of each random forest regressor in the original MuSIC study required ~1 day and >100 Gb memory with 24 threads. The amount of training time and memory can be decreased by using a smaller number of samples and/or embedding dimensions.
 
 ## Step 3: Analyze proximity data to identify protein communities at progressive resolutions
