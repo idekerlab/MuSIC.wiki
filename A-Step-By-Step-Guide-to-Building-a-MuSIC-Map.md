@@ -69,7 +69,7 @@ The GitHub repository provides the 1024-dimension AP-MS embeddings for the 661 p
 - For balanced learning, we recommend embedding proteins in the same number of dimensions for each of the different data types. 
 
 ## Step 1: Generate gold-standard protein-protein proximity values
-This step 1 calculates the gold-standard protein-protein proximity used for random forest training in step 2. For an input list of proteins, all pairs of proteins are analyzed to identify the smallest known subcellular component containing each pair (uses the Cellular Component branch of the Gene Ontology). The physical diameter of this component is computed using the calibration function below, fit in the Qin et al paper. This diameter is returned as the protein-protein proximity for that pair of proteins.
+This step 1 calculates the gold-standard protein-protein proximity used for random forest training in step 2. For an input list of proteins, all pairs of proteins are analyzed to identify the smallest known subcellular component containing each pair (uses the Cellular Component branch of the Gene Ontology). The physical diameter of this component is computed using the calibration function below, fit in the Qin et al paper. This diameter is returned as the protein-protein proximity for that pair of proteins. Thus, using the **Calibration Function**, we label every protein pair with a curated physical distance. 
 <img src="https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_calibration.png" width="1000">
 
 ### Usage
@@ -95,16 +95,9 @@ This file stores the calibrated distance and proximity for every pair of input p
 - **log10D:** log10(D)
 - **P:** protein-protein proximity, -log10(D)
 
-
-
 ## Step 2: Build random forest to predict protein-protein proximity from data embeddings
 ![Calibration](https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_RandomForest.png)
-Using the **Calibration Function**, we label every protein pair with a curated physical distance. With these curated distances as training labels, we will teach random forest regressors to predict the pairwise distance of any protein pair directly from its features embedded from different data modalities. Depending on number of features and samples, training a random forest regressor could take a long time and need a large amount of computational resource. For example, each random forest regressor in the original MuSIC study was trained with ~1M samples consisted of 2060 input features, requiring ~1 day and >100 Gb memory with 24 threads. 
-
-#### Note
-1) The original MuSIC study used only immunofluorescence images and protein physical association data. However, the MuSIC pipeline design is generalizable to any number of data modalities and here we allow user input any number of data modalities to integrate.
-2) We recommend keeping the number of input features to the random forest model the same for each data modality.
-3) The amount of training time and computational resource can be decreased by using a smaller number of samples and embedding data modalities into smaller number of dimensions.
+Using the curated protein-protein proximities as training labels (Step 1), this Step 2 constructs random forest regressors to predict the pairwise distance of any protein pair directly from its data embeddings (see Input data).
 
 ### Usage
 ```
@@ -165,7 +158,8 @@ This file stores the predicted protein-protein proximity for all pairs of the gi
 - Second column: name of gene B
 - Third column: predicted proximity between gene A and gene B
 
-
+#### Note
+The training time and memory footprint depends on the number of training samples and the dimensionality of the embeddings. For example, training of each random forest regressor in the original MuSIC study required ~1 day and >100 Gb memory with 24 threads. The amount of training time and memory can be decreased by using a smaller number of samples and/or embedding dimensions.
 
 ## Step 3: Analyze proximity data to identify protein communities at progressive resolutions
 
