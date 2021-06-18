@@ -100,8 +100,8 @@ This file stores the calibrated distance and proximity for every pair of input p
 Using the curated protein-protein proximities as training labels (Step 1), this Step 2 constructs random forest regressors to predict the pairwise distance of any protein pair directly from its data embeddings (see Input data).
 
 ### Usage
+This script creates the input and output files used to train the random forests:
 ```
-#This script creates the input and output files used to train the random forests
 python random_forest_samples.py --outprefix /path/to/output/folder/filePrefix
 			        --protein_file /path/to/file/contain/proteins/to/analyze
 			        --emd_files /path/to/embedding/file1 /path/to/embedding/file2 ...
