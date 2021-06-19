@@ -66,7 +66,7 @@ The GitHub repository provides the 1024-dimension IF embeddings for the 661 prot
 #### BioPlex protein embedding
 The GitHub repository provides the 1024-dimension AP-MS embeddings for the 661 proteins used in MuSIC v1 ([/Examples/APMS_embedding.MuSIC.csv](https://github.com/idekerlab/MuSIC/blob/master/Examples/APMS_embedding.MuSIC.csv)). The BioPlex 2.0 network used for this embedding is available at the BioPlex portal (WEBSITE). This network was embedded using Node2Vec, with code and documentation available [here](https://snap.stanford.edu/node2vec/).
 
-#### Notes
+#### Note
 - The MuSIC pipeline can handle any number of data types (e.g. IF, APMS, etc.) and any dimension of protein embeddings (i.e. length of feature vector), but all proteins need to have same number of dimension within each individual data type. 
 - For balanced learning, we recommend embedding proteins in the same number of dimensions for each of the different data types. 
 
@@ -237,7 +237,7 @@ This file stores the specific protein assignment for each identified system. Fir
 - **median_recal_nm:** median of predicted distance, in nm, among all pairs of proteins in the system
 - **Estimated_size_in_nm:** predicted size, in nm, of the system
 	
-### Notes
+### Note
 The community detection procedure is based primarily on the CliXO method (Clique Extracted Ontologies) [cite GitHub]. CliXO uses maximum clique finding which is NP-hard. Although CliXO uses heuristics to streamline this complexity, it can still take a long time to finish. For MuSIC v1, pan-resolution community detection took around 7 hours on a modern single processor laptop computer.
 
 ## Additional Resources
