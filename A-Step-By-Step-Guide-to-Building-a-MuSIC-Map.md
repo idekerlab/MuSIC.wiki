@@ -51,6 +51,10 @@ As a final installation step, you need to install DDOT:
 
 - [CliXO v1.0](https://github.com/fanzheng10/CliXO-1.0)
 
+```
+pip install -r ./installation/requirements.txt
+```
+
 
 ## Input Data
 The MuSIC pipeline begins with a collection of input files. Each file specifies the embedding of proteins using a different data type. For each data type, provide an embedding file in the following format, one protein per row:  
