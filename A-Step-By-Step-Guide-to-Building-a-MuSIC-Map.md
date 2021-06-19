@@ -30,8 +30,7 @@ This page describes a step-by-step guide to create the MuSIC map, including how 
 `sudo apt install build-essential python-dev libxml2 libxml2-dev zlib1g-dev libigraph0-dev libmpc-dev`
 
 ## Installation
-First create a virtual environment.
-In Anaconda this would be done with:
+First create a virtual environment. In Anaconda this would be done with:
 ```
 conda create -n music python=3.6.2
 source activate music
@@ -41,6 +40,8 @@ source activate music
 Next, download the [MuSIC GitHub package](https://github.com/idekerlab/MuSIC) in a specific directory. Switch to the directory and run:
 
 ```
+git clone https://github.com/idekerlab/MuSIC.git
+cd MuSIC
 pip install -r ./installation/requirements.txt
 ```
 
