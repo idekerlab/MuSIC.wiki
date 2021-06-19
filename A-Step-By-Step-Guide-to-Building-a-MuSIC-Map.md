@@ -27,8 +27,6 @@ This page describes a step-by-step guide to create the MuSIC map, including how 
 - libigraph0-dev 
 - libmpc-dev
 
-`sudo apt install build-essential python-dev libxml2 libxml2-dev zlib1g-dev libigraph0-dev libmpc-dev`
-
 ## Installation
 1. Create an Anaconda virtual environment. This is optional but highly recommended.
 ```
