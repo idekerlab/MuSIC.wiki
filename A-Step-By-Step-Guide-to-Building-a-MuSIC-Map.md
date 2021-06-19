@@ -30,14 +30,13 @@ This page describes a step-by-step guide to create the MuSIC map, including how 
 `sudo apt install build-essential python-dev libxml2 libxml2-dev zlib1g-dev libigraph0-dev libmpc-dev`
 
 ## Installation
-First create a virtual environment. In Anaconda this would be done with:
+1. Create an Anaconda virtual environment. This is optional but highly recommended.
 ```
 conda create -n music python=3.6.2
 source activate music
 ```
 
-### Installing MuSIC
-Next, download the [MuSIC GitHub package](https://github.com/idekerlab/MuSIC) in a specific directory. Switch to the directory and run:
+2. Download MuSIC and install dependencies
 
 ```
 git clone https://github.com/idekerlab/MuSIC.git
@@ -45,15 +44,10 @@ cd MuSIC
 pip install -r ./installation/requirements.txt
 ```
 
-### DDOT
-As a final installation step, you need to install DDOT:  
-- [DDOT](https://github.com/michaelkyu/ddot)
-    - Download the DDOT GitHub package and then follow instructions in [Install the ddot Python package](https://github.com/michaelkyu/ddot#install-the-ddot-python-package) section.
-
-- [CliXO v1.0](https://github.com/fanzheng10/CliXO-1.0)
+3. Install [CliXO v1.0](https://github.com/fanzheng10/CliXO-1.0) and [DDOT](https://github.com/michaelkyu/ddot)
 
 ```
-pip install -r ./installation/requirements.txt
+./installation/install.sh
 ```
 
 
