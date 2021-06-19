@@ -26,6 +26,7 @@ This page describes a step-by-step guide to create the MuSIC map, including how 
 - zlib1g-dev 
 - libigraph0-dev 
 - libmpc-dev
+
 `sudo apt install build-essential python-dev libxml2 libxml2-dev zlib1g-dev libigraph0-dev libmpc-dev`
 
 ## Installation
