@@ -36,7 +36,7 @@ conda create -n music python=3.6.2
 source activate music
 ```
 
-2. Download MuSIC and install dependencies
+2. Download MuSIC and install dependencies.
 
 ```
 git clone https://github.com/idekerlab/MuSIC.git
@@ -44,7 +44,7 @@ cd MuSIC
 pip install -r ./installation/requirements.txt
 ```
 
-3. Install [CliXO v1.0](https://github.com/fanzheng10/CliXO-1.0) and [DDOT](https://github.com/michaelkyu/ddot)
+3. Install [CliXO v1.0](https://github.com/fanzheng10/CliXO-1.0) and [DDOT](https://github.com/michaelkyu/ddot) by running the following command line.
 
 ```
 ./installation/install.sh
