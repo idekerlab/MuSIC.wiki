@@ -18,7 +18,7 @@ This page describes a step-by-step guide to create the MuSIC map, including how 
 [Additional Resources](https://github.com/idekerlab/MuSIC/wiki/A-Step-By-Step-Guide-to-Building-a-MuSIC-Map#additional-resources)
 
 ## Requirements
-- [Anaconda](https://www.anaconda.com/products/individual#Downloads)
+- [Anaconda](https://www.anaconda.com/products/individual#Downloads) (optional but highly recommended)
 - build-essential 
 - python-dev 
 - libxml2 
