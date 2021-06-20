@@ -219,13 +219,13 @@ Hierarchy is written in file `$outprefix.louvain.ddot` with specific protein ass
 #### Required arguments for community_detection.py:
 `--outprefix` Full path to the folder where results will be saved in with unique file identifier.
 
-`--path_to_clixo` Full path to CliXO folder.
-
 `--clixo_i` Path to input similarity network for CliXO: a TSV file with three columns. The first two columns should be two strings for the node names (using numbers may cause problem); and the third column should be a value for the edge weight.
+
+#### Optional arguments for community_detection.py:
+`--path_to_clixo` Full path to CliXO folder.
 
 `--path_to_alignOntology` Full path to alignOntology folder.
 
-#### Optional arguments for community_detection.py:
 `--clixo_a` CliXO -a flag: for the step size of hierarchy construction; usually, a smaller value will create "deeper" hierarchies with more levels from leaves to the root (default: 0.1).
 
 `--clixo_b` CliXO -b flag: for merging overlapping communities. Two existing communities will be merged if their similarity is above the threshold defined by this value. Usually a higher value will create a hierarchy with more smaller communities", which looks "broader" (default: 0.5). 
