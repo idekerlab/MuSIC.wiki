@@ -201,7 +201,7 @@ The training time and memory footprint depends on the number of training samples
 
 The final step of the pipeline analyzes the pairwise protein proximities, predicted in Step 2, to detect communities of proximal proteins. Protein communities are identified at multiple resolutions, starting with those that form at the smallest protein-protein distances then progressively relaxing the distance threshold (multi-scale community detection). Communities at smaller distances were contained, in full or in part, inside larger communities as the threshold was relaxed, yielding a structural hierarchy.
 
-<img src="https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_CommunityDetection.png" width="1000">
+<img src="https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_CommunityDetection_update.png" width="1000">
 
 ### Usage
 ```
