@@ -81,10 +81,10 @@ python calibrate_pairwise_distance.py --protein_file /path/to/file/contain/prote
 
 # Example
 python calibrate_pairwise_distance.py \
---protein_file ./Examples/MuSIC_proteins.txt \
---outprefix ./Examples/output/test
-
+--protein_file ./Examples/toy/toy_proteins.txt \
+--outprefix ./Examples/toy_output/toy
 ```
+
 #### Required arguments for calibrate_pairwise_distance.py:
 `--protein_file` Path to the file containing list of proteins to analyze. E.g., /Examples/MuSIC_proteins.txt
 
@@ -117,12 +117,11 @@ python random_forest_samples.py --outprefix /path/to/output/folder/filePrefix
 
 # Example
 python random_forest_samples.py \
---outprefix ./Examples/output/test \
---protein_file ./Examples/MuSIC_proteins.txt \
---emd_files ./Examples/IF_image_embedding.csv ./Examples/APMS_embedding.MuSIC.csv \
+--outprefix ./Examples/toy_output/toy \
+--protein_file ./Examples/toy/toy_proteins.txt \
+--emd_files ./Examples/toy/toy_IF_image_embedding.csv ./Examples/toy/toy_APMS_embedding.csv \
 --emd_label IF_emd APMS_emd \
---num_set 2 auto \
---n_samples 1000		    
+--n_samples 1000
 ```
 
 To facilitate concurrent training of multiple random forest regressors with high performance computing, we here provide a stand-alone script for training and predicting random forest models.
@@ -133,17 +132,12 @@ python run_random_forest.py --outprefix /path/to/output/folder/filePrefix
 			    --emd_label emd1 emd2 ...
 
 # Example
-for ((fold = 1; fold <= 5; fold++))
+for ((fold = 1; fold <= 5; fold++));
 do
-    for ((IF_set = 1; IF_set <= 2; IF_set++))
-    do
-        python run_random_forest.py \
-        --outprefix ./Examples/output/test \
-        --fold $fold \
-        --emd_label IF_emd APMS_emd \
-        --train_set $IF_set 1 \
-        --n_jobs 60;
-    done
+    python run_random_forest.py \
+    --outprefix ./Examples/toy_output/toy \
+    --fold $fold \
+    --emd_label IF_emd APMS_emd;
 done
 ```
 After all random forest models finished training, the final protein-protein proximity is determined by the average of all available predictions.
@@ -151,7 +145,7 @@ After all random forest models finished training, the final protein-protein prox
 python random_forest_output.py --outprefix /path/to/output/folder/filePrefix
 
 # Example
-python random_forest_output.py --outprefix ./Examples/output/test
+python random_forest_output.py --outprefix ./Examples/toy_output/toy
 ```
 The <outprefix>_predicted_proximity.txt file is used as input for the pan-resolution community detection.
 
@@ -208,22 +202,17 @@ The final step of the pipeline analyzes the pairwise protein proximities, predic
 ### Usage
 ```
 python community_detection.py --outprefix /path/to/output/folder/filePrefix 
-                              --path_to_clixo /path/to/CliXO/folder
                               --clixo_i /path/to/clixo/inputFile
-                              --path_to_alignOntology /path/to/alignOntology/folder
 			      --predict_nm_size                         
 bash <outprefix>.sh
 
 # Example
 python community_detection.py \
---outprefix ./Examples/output/test \
---path_to_clixo /cellar/users/y8qin/Modules/CliXO \
---clixo_i ./Examples/output/test_predicted_proximity.txt \
---clixo_a 0.01 --clixo_b 0.5 --clixo_m 0.008 --clixo_z 0.05 --min_diff 2 \
---path_to_alignOntology /cellar/users/y8qin/Modules/alignOntology-master \
+--outprefix ./Examples/toy_output/toy \
+--clixo_i ./Examples/toy_output/toy_predicted_proximity.txt \
 --predict_nm_size --keep_all_files
 
-bash ./Examples/output/test.sh
+bash ./Examples/toy_output/toy.sh
 ```
 Hierarchy is written in file `$outprefix.louvain.ddot` with specific protein assignment for each system available in file `$outprefix.louvain.termStats`.
 
