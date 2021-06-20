@@ -30,7 +30,7 @@ This page describes a step-by-step guide to create the MuSIC map, including how 
 ## Installation
 1. Create an Anaconda virtual environment. This is optional but highly recommended.
 ```
-conda create -n music python=3.6.2
+conda create -n music python=3.6.2 anaconda
 source activate music
 ```
 
