@@ -88,12 +88,14 @@ python calibrate_pairwise_distance.py \
 ```
 
 * Required arguments for calibrate_pairwise_distance.py:
-  `--protein_file` Path to the file containing list of proteins to analyze. E.g., /Examples/MuSIC_proteins.txt
 
-  `--outprefix` Full path to the folder where results will be saved in with unique file identifier.
+  * `--protein_file` Path to the file containing list of proteins to analyze. E.g., /Examples/MuSIC_proteins.txt
+
+  * `--outprefix` Full path to the folder where results will be saved in with unique file identifier.
 
 * Optional arguments for community_detection.py:
-  `--C_file` Path to precomputed matrix containing the size (number of proteins) of the smallest Gene Ontology component shared by the gene pair. Computing the protein pairwise C matrix can be time consuming when analyzing a large number (a few thousands) of proteins, so we also provide a pre-computed protein pairwise C matrix for all 18,395 proteins in the Gene Ontology (GO download Sept 25 2018) (https://www.dropbox.com/s/w9lxpnw39g64zs8/all_protein_min_GO_size.txt?dl=0).
+
+  * `--C_file` Path to precomputed matrix containing the size (number of proteins) of the smallest Gene Ontology component shared by the gene pair. Computing the protein pairwise C matrix can be time consuming when analyzing a large number (a few thousands) of proteins, so we also provide a pre-computed protein pairwise C matrix for all 18,395 proteins in the Gene Ontology (GO download Sept 25 2018) (https://www.dropbox.com/s/w9lxpnw39g64zs8/all_protein_min_GO_size.txt?dl=0).
 
 * Output file: $outprefix.calibrated_distance.csv
 
