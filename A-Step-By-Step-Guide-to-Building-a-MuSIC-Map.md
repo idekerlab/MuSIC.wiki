@@ -111,7 +111,7 @@ Using the curated protein-protein proximities as training labels (Step 1), this 
 ![Calibration](https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_RandomForest.png)
 
 ### Usage
-1. random_forest_samples.py: this script creates the input and output files used to train the random forests.
+**1. random_forest_samples.py**: this script creates the input and output files used to train the random forests.
 
 ```
 python random_forest_samples.py --outprefix /path/to/output/folder/filePrefix
@@ -128,7 +128,7 @@ python random_forest_samples.py \
 --n_samples 1000
 ```
 
-  * Required arguments for random_forest_samples.py:
+  * **Required arguments for random_forest_samples.py:**
 
     * `--outprefix` Full path to the folder where results will be saved in with unique file identifier. Note that this needs to be the same as previous calibration step.
 
@@ -138,7 +138,7 @@ python random_forest_samples.py \
 
     * `--emd_label` Label for each embedding file. Enter in the order of `--emd_files`. E.g., IF_emd, APMS_emd
 
-  * Optional arguments for random_forest_samples.py:
+  * **Optional arguments for random_forest_samples.py:**
     * `--num_set` Number of training sets for each embedding file. Enter in the order of `--emd_files` (default: auto).
 
     * `--n_samples` Maximum number of samples to train/test random forest regressor in each fold of k-fold cross validation (default: 1000000).
@@ -146,7 +146,7 @@ python random_forest_samples.py \
     * `--k` Specify k for k-fold cross validation (default: 5).
 
 
-2. run_random_forest.py: this script trains multiple random forest regressors for the query proteins. To facilitate concurrent training of multiple random forest regressors with high performance computing, we here provide a stand-alone script for training and predicting random forest models.
+**2. run_random_forest.py**: this script trains multiple random forest regressors for the query proteins. To facilitate concurrent training of multiple random forest regressors with high performance computing, we here provide a stand-alone script for training and predicting random forest models.
 
 ```
 python run_random_forest.py --outprefix /path/to/output/folder/filePrefix
@@ -163,14 +163,14 @@ do
 done
 ```
 
-  #### Required arguments for run_random_forest.py:
+  * **Required arguments for run_random_forest.py:**
     * `--outprefix` Full path to the folder where results will be saved in with unique file identifier. Note that this needs to be the same as previous calibration step.
 
     * `--fold` Specify which fold of k-fold cross validation to train.
 
     * `--emd_label` Label for each embedding file. Enter in the order of `--emd_files`. E.g., IF_emd, APMS_emd
 
-  #### Optional arguments for run_random_forest.py:
+  * **Optional arguments for run_random_forest.py:**
     * `--train_set` For each embedding data, specify which training set to use. In order with `emd_label`. Default to 1 for each emd_label.
 
     * `--n_estimators` The number of trees in the forest (default: 1000).
@@ -180,7 +180,7 @@ done
     * `--n_jobs` The number of jobs to run in parallel for training random forest regressor (default: 8).
 
 
-3. random_forest_output.py: after all random forest models finished training, the final protein-protein proximity is determined by the average of all available predictions.
+**3. random_forest_output.py:** after all random forest models finished training, the final protein-protein proximity is determined by the average of all available predictions.
 
 ```
 python random_forest_output.py --outprefix /path/to/output/folder/filePrefix
@@ -228,12 +228,12 @@ bash ./Examples/toy_output/toy.sh
 ```
 Hierarchy is written in file `$outprefix.louvain.ddot` with specific protein assignment for each system available in file `$outprefix.louvain.termStats`.
 
-  #### Required arguments for community_detection.py:
+  * **Required arguments for community_detection.py:**
     * `--outprefix` Full path to the folder where results will be saved in with unique file identifier.
 
     * `--clixo_i` Path to input similarity network for CliXO: a TSV file with three columns. The first two columns should be two strings for the node names (using numbers may cause problem); and the third column should be a value for the edge weight.
 
-  #### Optional arguments for community_detection.py:
+  * **Optional arguments for community_detection.py:**
     * `--path_to_clixo` Full path to CliXO folder.
 
     * `--path_to_alignOntology` Full path to alignOntology folder.
@@ -258,15 +258,17 @@ Hierarchy is written in file `$outprefix.louvain.ddot` with specific protein ass
 
     * `--min_diff` Minimum difference in number of proteins required for every parent-child pair (default: 1).
 
-`--keep_all_files` When this flag is provided, all intermediate output files will be kept.
+    * `--keep_all_files` When this flag is provided, all intermediate output files will be kept.
 
-`--n_samples` Maximum number of samples to use for fitting linear model (default: 1000000).
+    * `--n_samples` Maximum number of samples to use for fitting linear model (default: 1000000).
 
-`--q_step` Step for scanning best quantile to use (default: 0.1).
+    * `--q_step` Step for scanning best quantile to use (default: 0.1).
 
-`--predict_nm_size` When this flag is provided, all systems will have an estimated size in nm. Note that this calcualtion requries <outprefix>_avgPred_ytrue.csv generated from the random_forest_output.py script in the previous step.
+    * `--predict_nm_size` When this flag is provided, all systems will have an estimated size in nm. Note that this calcualtion requries <outprefix>_avgPred_ytrue.csv generated from the random_forest_output.py script in the previous step.
 
-### Output file: $outprefix.louvain.ddot
+### Output files: 
+
+* $outprefix.louvain.ddot
 
 This file stores the hierarchical relationship among systems and genes:
 - First column: the parent system 
@@ -275,7 +277,7 @@ This file stores the hierarchical relationship among systems and genes:
     - default: child is a system
     - gene: child is a gene
 
-### Output file: $outprefix.louvain.termStats
+* $outprefix.louvain.termStats:
 
 This file stores the specific protein assignment for each identified system. First column is the unique identifier for each system. Other columns are annotated below:
 - **Number_of_proteins:** total number of proteins belonging to the system
