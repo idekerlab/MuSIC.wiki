@@ -268,22 +268,20 @@ Hierarchy is written in file `$outprefix.louvain.ddot` with specific protein ass
 
 ### Output files: 
 
-* $outprefix.louvain.ddot
-
-This file stores the hierarchical relationship among systems and genes:
-- First column: the parent system 
-- Second column: the child system or gene
-- Third column: property of child in the second column
-    - default: child is a system
-    - gene: child is a gene
+* $outprefix.louvain.ddot: 
+  This file stores the hierarchical relationship among systems and genes:
+    - First column: the parent system 
+    - Second column: the child system or gene
+    - Third column: property of child in the second column
+      - default: child is a system
+      - gene: child is a gene
 
 * $outprefix.louvain.termStats:
-
-This file stores the specific protein assignment for each identified system. First column is the unique identifier for each system. Other columns are annotated below:
-- **Number_of_proteins:** total number of proteins belonging to the system
-- **Proteins:** comma separated list of proteins belonging to the system
-- **median_recal_nm:** median of predicted distance, in nm, among all pairs of proteins in the system
-- **Estimated_size_in_nm:** predicted size, in nm, of the system
+  This file stores the specific protein assignment for each identified system. First column is the unique identifier for each system. Other columns are annotated below:
+    - **Number_of_proteins:** total number of proteins belonging to the system
+    - **Proteins:** comma separated list of proteins belonging to the system
+    - **median_recal_nm:** median of predicted distance, in nm, among all pairs of proteins in the system
+    - **Estimated_size_in_nm:** predicted size, in nm, of the system
 	
 ### Note
 The community detection procedure is based primarily on the CliXO method (Clique Extracted Ontologies) [cite GitHub]. CliXO uses maximum clique finding which is NP-hard. Although CliXO uses heuristics to streamline this complexity, it can still take a long time to finish. For MuSIC v1, pan-resolution community detection took around 7 hours on a modern single processor laptop computer.
