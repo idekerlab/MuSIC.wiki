@@ -76,7 +76,6 @@ This step 1 calculates the gold-standard protein-protein proximity used for rand
 
 ### Usage 
 
-1. calibrate_pairwise_distance.py
 ```
 python calibrate_pairwise_distance.py --protein_file /path/to/file/contain/proteins/to/analyze 
 			   	      --outprefix /path/to/output/folder/filePrefix 
@@ -129,7 +128,8 @@ python random_forest_samples.py \
 --n_samples 1000
 ```
 
-  #### Required arguments for random_forest_samples.py:
+  * Required arguments for random_forest_samples.py:
+
     * `--outprefix` Full path to the folder where results will be saved in with unique file identifier. Note that this needs to be the same as previous calibration step.
 
     * `--protein_file` Path to the file containing list of proteins to analyze. E.g., /Examples/MuSIC_proteins.txt
@@ -138,7 +138,7 @@ python random_forest_samples.py \
 
     * `--emd_label` Label for each embedding file. Enter in the order of `--emd_files`. E.g., IF_emd, APMS_emd
 
-  #### Optional arguments for random_forest_samples.py:
+  * Optional arguments for random_forest_samples.py:
     * `--num_set` Number of training sets for each embedding file. Enter in the order of `--emd_files` (default: auto).
 
     * `--n_samples` Maximum number of samples to train/test random forest regressor in each fold of k-fold cross validation (default: 1000000).
