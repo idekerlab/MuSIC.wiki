@@ -74,7 +74,9 @@ For MuSIC v1, we demonstrated the MuSIC approach with embeddings from immunofluo
 This step 1 calculates the gold-standard protein-protein proximity used for random forest training in step 2. For an input list of proteins, all pairs of proteins are analyzed to identify the smallest known subcellular component containing each pair (uses the Cellular Component branch of the Gene Ontology). The physical diameter of this component is computed using the calibration function below, fit in the Qin et al paper. This diameter is returned as the protein-protein proximity for that pair of proteins. Thus, using the **Calibration Function**, we label every protein pair with a curated physical distance. 
 <img src="https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_calibration.png" width="1000">
 
-### Usage
+### Usage 
+
+1. calibrate_pairwise_distance.py
 ```
 python calibrate_pairwise_distance.py --protein_file /path/to/file/contain/proteins/to/analyze 
 			   	      --outprefix /path/to/output/folder/filePrefix 
@@ -85,30 +87,31 @@ python calibrate_pairwise_distance.py \
 --outprefix ./Examples/toy_output/toy
 ```
 
-#### Required arguments for calibrate_pairwise_distance.py:
-`--protein_file` Path to the file containing list of proteins to analyze. E.g., /Examples/MuSIC_proteins.txt
+* Required arguments for calibrate_pairwise_distance.py:
+  `--protein_file` Path to the file containing list of proteins to analyze. E.g., /Examples/MuSIC_proteins.txt
 
-`--outprefix` Full path to the folder where results will be saved in with unique file identifier.
+  `--outprefix` Full path to the folder where results will be saved in with unique file identifier.
 
-#### Optional arguments for community_detection.py:
-`--C_file` Path to precomputed matrix containing the size (number of proteins) of the smallest Gene Ontology component shared by the gene pair. Computing the protein pairwise C matrix can be time consuming when analyzing a large number (a few thousands) of proteins, so we also provide a pre-computed protein pairwise C matrix for all 18,395 proteins in the Gene Ontology (GO download Sept 25 2018) (https://www.dropbox.com/s/w9lxpnw39g64zs8/all_protein_min_GO_size.txt?dl=0).
+* Optional arguments for community_detection.py:
+  `--C_file` Path to precomputed matrix containing the size (number of proteins) of the smallest Gene Ontology component shared by the gene pair. Computing the protein pairwise C matrix can be time consuming when analyzing a large number (a few thousands) of proteins, so we also provide a pre-computed protein pairwise C matrix for all 18,395 proteins in the Gene Ontology (GO download Sept 25 2018) (https://www.dropbox.com/s/w9lxpnw39g64zs8/all_protein_min_GO_size.txt?dl=0).
 
-### Output file: $outprefix.calibrated_distance.csv
+* Output file: $outprefix.calibrated_distance.csv
 
-This file stores the calibrated distance and proximity for every pair of input proteins that have GO annotation. Below are specific annotations for each column:
-- **geneA:** name of gene A
-- **geneB:** name of gene B
-- **C:** the number of proteins in the smallest GO cellular component to which both are annotated
-- **D:** protein-protein distance calibrated from GO
-- **log10D:** log10(D)
-- **P:** protein-protein proximity, -log10(D)
+  This file stores the calibrated distance and proximity for every pair of input proteins that have GO annotation. Below are specific annotations for each column:
+    - **geneA:** name of gene A
+    - **geneB:** name of gene B
+    - **C:** the number of proteins in the smallest GO cellular component to which both are annotated
+    - **D:** protein-protein distance calibrated from GO
+    - **log10D:** log10(D)
+    - **P:** protein-protein proximity, -log10(D)
 
 ## Step 2: Build random forest to predict protein-protein proximity from data embeddings
 Using the curated protein-protein proximities as training labels (Step 1), this Step 2 constructs random forest regressors to predict the pairwise distance of any protein pair directly from its data embeddings (see Input data).
 ![Calibration](https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_RandomForest.png)
 
 ### Usage
-This script creates the input and output files used to train the random forests:
+1. random_forest_samples.py: this script creates the input and output files used to train the random forests.
+
 ```
 python random_forest_samples.py --outprefix /path/to/output/folder/filePrefix
 			        --protein_file /path/to/file/contain/proteins/to/analyze
@@ -124,7 +127,24 @@ python random_forest_samples.py \
 --n_samples 1000
 ```
 
-To facilitate concurrent training of multiple random forest regressors with high performance computing, we here provide a stand-alone script for training and predicting random forest models.
+  #### Required arguments for random_forest_samples.py:
+    * `--outprefix` Full path to the folder where results will be saved in with unique file identifier. Note that this needs to be the same as previous calibration step.
+
+    * `--protein_file` Path to the file containing list of proteins to analyze. E.g., /Examples/MuSIC_proteins.txt
+
+    * `--emd_files` Path to each embedding file generated from different data modalities.
+
+    * `--emd_label` Label for each embedding file. Enter in the order of `--emd_files`. E.g., IF_emd, APMS_emd
+
+  #### Optional arguments for random_forest_samples.py:
+    * `--num_set` Number of training sets for each embedding file. Enter in the order of `--emd_files` (default: auto).
+
+    * `--n_samples` Maximum number of samples to train/test random forest regressor in each fold of k-fold cross validation (default: 1000000).
+
+    * `--k` Specify k for k-fold cross validation (default: 5).
+
+
+2. run_random_forest.py: this script trains multiple random forest regressors for the query proteins. To facilitate concurrent training of multiple random forest regressors with high performance computing, we here provide a stand-alone script for training and predicting random forest models.
 
 ```
 python run_random_forest.py --outprefix /path/to/output/folder/filePrefix
@@ -140,7 +160,26 @@ do
     --emd_label IF_emd APMS_emd;
 done
 ```
-After all random forest models finished training, the final protein-protein proximity is determined by the average of all available predictions.
+
+  #### Required arguments for run_random_forest.py:
+    * `--outprefix` Full path to the folder where results will be saved in with unique file identifier. Note that this needs to be the same as previous calibration step.
+
+    * `--fold` Specify which fold of k-fold cross validation to train.
+
+    * `--emd_label` Label for each embedding file. Enter in the order of `--emd_files`. E.g., IF_emd, APMS_emd
+
+  #### Optional arguments for run_random_forest.py:
+    * `--train_set` For each embedding data, specify which training set to use. In order with `emd_label`. Default to 1 for each emd_label.
+
+    * `--n_estimators` The number of trees in the forest (default: 1000).
+
+    * `--max_depth` The maximum depth of the tree (default: 30).
+
+    * `--n_jobs` The number of jobs to run in parallel for training random forest regressor (default: 8).
+
+
+3. random_forest_output.py: after all random forest models finished training, the final protein-protein proximity is determined by the average of all available predictions.
+
 ```
 python random_forest_output.py --outprefix /path/to/output/folder/filePrefix
 
@@ -149,37 +188,6 @@ python random_forest_output.py --outprefix ./Examples/toy_output/toy
 ```
 The <outprefix>_predicted_proximity.txt file is used as input for the pan-resolution community detection.
 
-#### Required arguments for random_forest_samples.py:
-`--outprefix` Full path to the folder where results will be saved in with unique file identifier. Note that this needs to be the same as previous calibration step.
-
-`--protein_file` Path to the file containing list of proteins to analyze. E.g., /Examples/MuSIC_proteins.txt
-
-`--emd_files` Path to each embedding file generated from different data modalities.
-
-`--emd_label` Label for each embedding file. Enter in the order of `--emd_files`. E.g., IF_emd, APMS_emd
-
-#### Optional arguments for random_forest_samples.py:
-`--num_set` Number of training sets for each embedding file. Enter in the order of `--emd_files` (default: auto).
-
-`--n_samples` Maximum number of samples to train/test random forest regressor in each fold of k-fold cross validation (default: 1000000).
-
-`--k` Specify k for k-fold cross validation (default: 5).
-
-#### Required arguments for run_random_forest.py:
-`--outprefix` Full path to the folder where results will be saved in with unique file identifier. Note that this needs to be the same as previous calibration step.
-
-`--fold` Specify which fold of k-fold cross validation to train.
-
-`--emd_label` Label for each embedding file. Enter in the order of `--emd_files`. E.g., IF_emd, APMS_emd
-
-#### Optional arguments for run_random_forest.py:
-`--train_set` For each embedding data, specify which training set to use. In order with `emd_label`. Default to 1 for each emd_label.
-
-`--n_estimators` The number of trees in the forest (default: 1000).
-
-`--max_depth` The maximum depth of the tree (default: 30).
-
-`--n_jobs` The number of jobs to run in parallel for training random forest regressor (default: 8).
 
 ### Output file: <outprefix>_predicted_proximity.txt
 
@@ -188,8 +196,10 @@ This file stores the predicted protein-protein proximity for all pairs of protei
 - Second column: name of gene B
 - Third column: predicted proximity between gene A and gene B
 
+
 ### Note
 The training time and memory footprint depends on the number of training samples and the dimensionality of the embeddings. For example, training of each random forest regressor in the original MuSIC study required ~1 day and >100 Gb memory with 24 threads. The amount of training time and memory can be decreased by using a smaller number of samples and/or embedding dimensions.
+
 
 ## Step 3: Analyze proximity data to identify protein communities at progressive resolutions
 
@@ -216,35 +226,35 @@ bash ./Examples/toy_output/toy.sh
 ```
 Hierarchy is written in file `$outprefix.louvain.ddot` with specific protein assignment for each system available in file `$outprefix.louvain.termStats`.
 
-#### Required arguments for community_detection.py:
-`--outprefix` Full path to the folder where results will be saved in with unique file identifier.
+  #### Required arguments for community_detection.py:
+    * `--outprefix` Full path to the folder where results will be saved in with unique file identifier.
 
-`--clixo_i` Path to input similarity network for CliXO: a TSV file with three columns. The first two columns should be two strings for the node names (using numbers may cause problem); and the third column should be a value for the edge weight.
+    * `--clixo_i` Path to input similarity network for CliXO: a TSV file with three columns. The first two columns should be two strings for the node names (using numbers may cause problem); and the third column should be a value for the edge weight.
 
-#### Optional arguments for community_detection.py:
-`--path_to_clixo` Full path to CliXO folder.
+  #### Optional arguments for community_detection.py:
+    * `--path_to_clixo` Full path to CliXO folder.
 
-`--path_to_alignOntology` Full path to alignOntology folder.
+    * `--path_to_alignOntology` Full path to alignOntology folder.
 
-`--clixo_a` CliXO -a flag: for the step size of hierarchy construction; usually, a smaller value will create "deeper" hierarchies with more levels from leaves to the root (default: 0.1).
+    * `--clixo_a` CliXO -a flag: for the step size of hierarchy construction; usually, a smaller value will create "deeper" hierarchies with more levels from leaves to the root (default: 0.1).
 
-`--clixo_b` CliXO -b flag: for merging overlapping communities. Two existing communities will be merged if their similarity is above the threshold defined by this value. Usually a higher value will create a hierarchy with more smaller communities", which looks "broader" (default: 0.5). 
+    * `--clixo_b` CliXO -b flag: for merging overlapping communities. Two existing communities will be merged if their similarity is above the threshold defined by this value. Usually a higher value will create a hierarchy with more smaller communities", which looks "broader" (default: 0.5). 
 
-`--clixo_m` CliXO -m flag: modularity cutoff. Communities lower than this threshold will be removed from the output. Increasing the value will reduce the number of communities (default: 0).
+    * `--clixo_m` CliXO -m flag: modularity cutoff. Communities lower than this threshold will be removed from the output. Increasing the value will reduce the number of communities (default: 0).
 
-`--clixo_z` CliXO -z flag: modularity cutoff. Communities lower than this threshold will be removed from the output. Increasing the value will reduce the number of communities (default: 0).
+    * `--clixo_z` CliXO -z flag: modularity cutoff. Communities lower than this threshold will be removed from the output. Increasing the value will reduce the number of communities (default: 0).
 
-`--clixo_s` CliXO -s flag: a cutoff of similarity score, if set, the program will terminate when it reaches this point, and stop looking for more terms from scores lower than this threshold (default: 0).
+    * `--clixo_s` CliXO -s flag: a cutoff of similarity score, if set, the program will terminate when it reaches this point, and stop looking for more terms from scores lower than this threshold (default: 0).
 
-`--minSystemSize` Minimum number of proteins requiring each system to have (default: 4).
+    * `--minSystemSize` Minimum number of proteins requiring each system to have (default: 4).
 
-`--ci_thre` Threshold for containment index. Additional hierarchical parent-child containment relations will be assigned between pairs of systems having a containment index above this threshold (default: 0.75). 
+    * `--ci_thre` Threshold for containment index. Additional hierarchical parent-child containment relations will be assigned between pairs of systems having a containment index above this threshold (default: 0.75). 
 
-`--ji_thre` Threshold for Jaccard index. System having Jaccard index above this threshold with its parent system will be removed (default: 0.9). 
+    * `--ji_thre` Threshold for Jaccard index. System having Jaccard index above this threshold with its parent system will be removed (default: 0.9). 
 
-`--niter` Number of iterations Louvain clustering will run to select partition with the best modularity (default: 1000).
+    * `--niter` Number of iterations Louvain clustering will run to select partition with the best modularity (default: 1000).
 
-`--min_diff` Minimum difference in number of proteins required for every parent-child pair (default: 1).
+    * `--min_diff` Minimum difference in number of proteins required for every parent-child pair (default: 1).
 
 `--keep_all_files` When this flag is provided, all intermediate output files will be kept.
 
