@@ -19,13 +19,7 @@ This page describes a step-by-step guide to create the MuSIC map, including how 
 
 ## Requirements
 - [Anaconda](https://www.anaconda.com/products/individual#Downloads) (optional but highly recommended)
-- build-essential 
-- python-dev 
-- libxml2 
-- libxml2-dev 
-- zlib1g-dev 
-- libigraph0-dev 
-- libmpc-dev
+- APT packages: build-essential, python-dev, libxml2, libxml2-dev, zlib1g-dev, libigraph0-dev, libmpc-dev
 
 ## Installation
 1. Create an Anaconda virtual environment. This is optional but highly recommended. Takes ~10 minutes.
@@ -70,6 +64,7 @@ For MuSIC v1, we demonstrated the MuSIC approach with embeddings from immunofluo
 - The MuSIC pipeline can handle any number of data types (e.g. IF, APMS, etc.) and any dimension of protein embeddings (i.e. length of feature vector), but all proteins need to have same number of dimension within each individual data type. 
 - For balanced learning, we recommend embedding proteins in the same number of dimensions for each of the different data types. 
 
+
 ## Step 1: Generate gold-standard protein-protein proximity values
 This step 1 calculates the gold-standard protein-protein proximity used for random forest training in step 2. For an input list of proteins, all pairs of proteins are analyzed to identify the smallest known subcellular component containing each pair (uses the Cellular Component branch of the Gene Ontology). The physical diameter of this component is computed using the calibration function below, fit in the Qin et al paper. This diameter is returned as the protein-protein proximity for that pair of proteins. Thus, using the **Calibration Function**, we label every protein pair with a curated physical distance. 
 <img src="https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_calibration.png" width="1000">
@@ -96,8 +91,8 @@ python calibrate_pairwise_distance.py \
 
   * `--C_file` Path to precomputed matrix containing the size (number of proteins) of the smallest Gene Ontology component shared by the gene pair. Computing the protein pairwise C matrix can be time consuming when analyzing a large number (a few thousands) of proteins, so we also provide a pre-computed protein pairwise C matrix for all 18,395 proteins in the Gene Ontology (GO download Sept 25 2018) (https://www.dropbox.com/s/w9lxpnw39g64zs8/all_protein_min_GO_size.txt?dl=0).
 
-* Output file: $outprefix.calibrated_distance.csv
-
+### Output file: 
+  * $outprefix.calibrated_distance.csv:
   This file stores the calibrated distance and proximity for every pair of input proteins that have GO annotation. Below are specific annotations for each column:
     - **geneA:** name of gene A
     - **geneB:** name of gene B
@@ -191,12 +186,12 @@ python random_forest_output.py --outprefix ./Examples/toy_output/toy
 The <outprefix>_predicted_proximity.txt file is used as input for the pan-resolution community detection.
 
 
-### Output file: <outprefix>_predicted_proximity.txt
-
-This file stores the predicted protein-protein proximity for all pairs of proteins provided by the user.
-- First column: name of gene A
-- Second column: name of gene B
-- Third column: predicted proximity between gene A and gene B
+### Output file:  
+  * <outprefix>_predicted_proximity.txt:
+  This file stores the predicted protein-protein proximity for all pairs of proteins provided by the user.
+    - First column: name of gene A
+    - Second column: name of gene B
+    - Third column: predicted proximity between gene A and gene B
 
 
 ### Note
@@ -266,6 +261,7 @@ Hierarchy is written in file `$outprefix.louvain.ddot` with specific protein ass
 
     * `--predict_nm_size` When this flag is provided, all systems will have an estimated size in nm. Note that this calcualtion requries <outprefix>_avgPred_ytrue.csv generated from the random_forest_output.py script in the previous step.
 
+
 ### Output files: 
 
 * $outprefix.louvain.ddot: 
@@ -285,6 +281,7 @@ Hierarchy is written in file `$outprefix.louvain.ddot` with specific protein ass
 	
 ### Note
 The community detection procedure is based primarily on the CliXO method (Clique Extracted Ontologies) [cite GitHub]. CliXO uses maximum clique finding which is NP-hard. Although CliXO uses heuristics to streamline this complexity, it can still take a long time to finish. For MuSIC v1, pan-resolution community detection took around 7 hours on a modern single processor laptop computer.
+
 
 ## Additional Resources
 MuSIC v1 was visualized and explored with Cytoscape (session file available [here](https://www.ndexbio.org/?#/network/7fc70ab6-9fb1-11ea-aaef-0ac135e8bacf?accesskey=68afa0480a4859906b5d221619ee95679da96059680557f65c3dd9f1842e4930)). Ideker lab has also developed a hierarchical visualization webapp, [HiView](http://hiview.ucsd.edu/), for visualizing hierarchical models and the underlying interaction data that support them.
