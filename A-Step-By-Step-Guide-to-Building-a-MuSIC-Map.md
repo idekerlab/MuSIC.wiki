@@ -104,7 +104,7 @@ Using the curated protein-protein proximities as training labels (Step 1), this 
 ![Calibration](https://github.com/idekerlab/MuSIC/blob/master/Figures/GitHub_RandomForest.png)
 
 ### Usage
-**1. random_forest_samples.py**: this script creates the input and output files used to train the random forests.
+**2.1. random_forest_samples.py**: this script creates the input and output files used to train the random forests.
 
 ```
 python random_forest_samples.py --outprefix /path/to/output/folder/filePrefix
@@ -123,7 +123,7 @@ python random_forest_samples.py \
 
     * `--outprefix` Full path to the folder where results will be saved in with unique file identifier. Note that this needs to be the same as previous calibration step.
 
-    * `--protein_file` Path to the file containing list of proteins to analyze. E.g., /Examples/MuSIC_proteins.txt
+    * `--protein_file` Path to the file containing list of proteins to analyze. One protein per line.
 
     * `--emd_files` Path to each embedding file generated from different data modalities.
 
@@ -131,24 +131,25 @@ python random_forest_samples.py \
 
   * **Optional arguments for random_forest_samples.py:**
     * `--num_set` Number of training sets for each embedding file. Enter in the order of `--emd_files` (default: auto).
+        * For balanced training, each protein needs to have one unique embedding from each data modality. When a protein has multiple embeddings from a single data modality, such as multiple images per protein, the user can choose to create multiple training sets with each set containing one embedding randomly chosen from all available embeddings for the respective protein.
+        * `auto` will automatically decide the number of training sets to generate for a data modality based on the maximum number of embeddings that a protein can have from the input files.
 
     * `--n_samples` Maximum number of samples to train/test random forest regressor in each fold of k-fold cross validation (default: 1000000).
 
     * `--k` Specify k for k-fold cross validation (default: 5).
 
 
-**2. run_random_forest.py**: this script trains multiple random forest regressors for the query proteins. To facilitate concurrent training of multiple random forest regressors with high performance computing, we here provide a stand-alone script for training and predicting random forest models.
+**2.2. run_random_forest.py**: this script trains random forest regressors using training samples generated from the previous script and predicts proximity for every protein pair queried. To facilitate concurrent training of multiple random forest regressors with high performance computing, we here provide this stand-alone script for training and predicting random forest models.
 
 ```
 python run_random_forest.py --outprefix /path/to/output/folder/filePrefix
 			    --fold 1
 			    --emd_label emd1 emd2 ...
 
-# Example
+# Example for doing 5-fold cross-validation
 for ((fold = 1; fold <= 5; fold++));
 do
-    python run_random_forest.py \
-    --outprefix ./Examples/toy_output/toy \
+    python run_random_forest.py --outprefix ./Examples/toy_output/toy \
     --fold $fold \
     --emd_label IF_emd APMS_emd;
 done
@@ -171,7 +172,7 @@ done
     * `--n_jobs` The number of jobs to run in parallel for training random forest regressor (default: 8).
 
 
-**3. random_forest_output.py:** after all random forest models finished training, the final protein-protein proximity is determined by the average of all available predictions.
+**2.3. random_forest_output.py:** after all random forest models finished training, this script will take the average of all predicted protein-protein proximity for a given pair of protein and generate the protein pairwise proximity file used as input for Step 3.
 
 ```
 python random_forest_output.py --outprefix /path/to/output/folder/filePrefix
@@ -210,8 +211,7 @@ python community_detection.py --outprefix /path/to/output/folder/filePrefix
 bash <outprefix>.sh
 
 # Example
-python community_detection.py \
---outprefix ./Examples/toy_output/toy \
+python community_detection.py --outprefix ./Examples/toy_output/toy \
 --clixo_i ./Examples/toy_output/toy_predicted_proximity.txt \
 --predict_nm_size --keep_all_files
 
