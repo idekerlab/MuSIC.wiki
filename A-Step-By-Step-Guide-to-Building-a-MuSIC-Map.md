@@ -114,11 +114,9 @@ python random_forest_samples.py --outprefix /path/to/output/folder/filePrefix
 
 # Example
 python random_forest_samples.py \
---outprefix ./Examples/toy_output/toy \
---protein_file ./Examples/toy/toy_proteins.txt \
+--outprefix ./Examples/toy_output/toy --protein_file ./Examples/toy/toy_proteins.txt \
 --emd_files ./Examples/toy/toy_IF_image_embedding.csv ./Examples/toy/toy_APMS_embedding.csv \
---emd_label IF_emd APMS_emd \
---n_samples 1000
+--emd_label IF_emd APMS_emd --n_samples 1000
 ```
 
   * **Required arguments for random_forest_samples.py:**
