@@ -79,17 +79,17 @@ python calibrate_pairwise_distance.py --protein_file /path/to/file/contain/prote
 python calibrate_pairwise_distance.py --protein_file ./Examples/toy/toy_proteins.txt --outprefix ./Examples/toy_output/toy
 ```
 
-* Required arguments for calibrate_pairwise_distance.py:
+* **Required arguments for calibrate_pairwise_distance.py:**
 
   * `--protein_file` Path to the file containing list of proteins to analyze. One protein per line.
 
   * `--outprefix` Full path to the folder where results will be saved in with unique file identifier.
 
-* Optional arguments for community_detection.py:
+* **Optional arguments for community_detection.py:**
 
   * `--C_file` Path to precomputed matrix containing the size (number of proteins) of the smallest Gene Ontology component shared by the gene pair. Computing the protein pairwise C matrix can be time consuming when analyzing a large number (a few thousands) of proteins, so we also provide a pre-computed protein pairwise C matrix for all 18,395 proteins in the Gene Ontology (GO download Sept 25 2018) (https://www.dropbox.com/s/w9lxpnw39g64zs8/all_protein_min_GO_size.txt?dl=0).
 
-### Output file: 
+### Output file
   * `$outprefix.calibrated_distance.csv`
   This file stores the calibrated distance and proximity for every pair of input proteins that have GO annotation. Below are specific annotations for each column:
     - **geneA:** name of gene A
@@ -180,15 +180,15 @@ python random_forest_output.py --outprefix /path/to/output/folder/filePrefix
 # Example
 python random_forest_output.py --outprefix ./Examples/toy_output/toy
 ```
-The <outprefix>_predicted_proximity.txt file is used as input for the pan-resolution community detection.
+The `$outprefix_predicted_proximity.txt` file is used as input for the pan-resolution community detection.
 
 
-### Output file:  
-  * <outprefix>_predicted_proximity.txt:
+### Output file
+  * `$outprefix_predicted_proximity.txt:`
   This file stores the predicted protein-protein proximity for all pairs of proteins provided by the user.
-    - First column: name of gene A
-    - Second column: name of gene B
-    - Third column: predicted proximity between gene A and gene B
+    - column 1: name of gene A
+    - column 2: name of gene B
+    - column 3: predicted proximity between gene A and gene B
 
 
 ### Note
@@ -258,15 +258,15 @@ Hierarchy is written in file `$outprefix.louvain.ddot` with specific protein ass
     * `--predict_nm_size` When this flag is provided, all systems will have an estimated size in nm. Note that this calcualtion requries <outprefix>_avgPred_ytrue.csv generated from the random_forest_output.py script in the previous step.
 
 
-### Output files: 
+### Output file 
 
-* $outprefix.louvain.ddot: 
+* `$outprefix.louvain.ddot`: 
   This file stores the hierarchical relationship among systems and genes:
     - column 1: the parent system
     - column 2: the child system or protein
     - column 3: property of child in the second column ("default" indicates column 2 is a system, "gene" indicates column 2 is a protein)
 
-* $outprefix.louvain.termStats:
+* `$outprefix.louvain.termStats`:
   This file stores the specific protein assignment for each identified system. 
     - column 1: unique identifier for each system
     - column 2 (Number_of_proteins): total number of proteins belonging to the system
