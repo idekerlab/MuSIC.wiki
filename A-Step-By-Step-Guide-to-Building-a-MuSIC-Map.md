@@ -274,7 +274,7 @@ Hierarchy is written in file `$outprefix.louvain.ddot` with specific protein ass
     - column 5 (Estimated_size_in_nm): predicted size, in nm, of the system
 	
 ### Note
-The community detection procedure is based primarily on the CliXO method (Clique Extracted Ontologies) [cite GitHub]. CliXO uses maximum clique finding which is NP-hard. Although CliXO uses heuristics to streamline this complexity, it can still take a long time to finish. For MuSIC v1, pan-resolution community detection took around 7 hours on a modern single processor laptop computer.
+The community detection procedure is based primarily on the CliXO method (Clique Extracted Ontologies, details available at https://github.com/fanzheng10/CliXO-1.0). CliXO uses maximum clique finding which is NP-hard. Although CliXO uses heuristics to streamline this complexity, it can still take a long time to finish. For MuSIC v1, pan-resolution community detection took around 7 hours on a modern single processor laptop computer.
 
 
 ## Additional Resources
