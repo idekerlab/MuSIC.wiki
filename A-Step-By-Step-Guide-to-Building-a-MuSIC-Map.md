@@ -180,12 +180,11 @@ python random_forest_output.py --outprefix /path/to/output/folder/filePrefix
 # Example
 python random_forest_output.py --outprefix ./Examples/toy_output/toy
 ```
-The `$outprefix_predicted_proximity.txt` file is used as input for the pan-resolution community detection.
 
 
 ### Output file
   * `$outprefix_predicted_proximity.txt:`
-  This file stores the predicted protein-protein proximity for all pairs of proteins provided by the user.
+  This file stores the predicted protein-protein proximity for all pairs of proteins provided by the user. This file is used as input for the pan-resolution community detection (Step 3).
     - column 1: name of gene A
     - column 2: name of gene B
     - column 3: predicted proximity between gene A and gene B
